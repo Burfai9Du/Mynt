@@ -217,26 +217,10 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Api\Bittrex\BittrexApi.cs" />
-    <Compile Include="Api\Bittrex\BittrexClient.cs" />
-    <Compile Include="Api\Bittrex\Extensions.cs" />
-    <Compile Include="Api\Bittrex\Models\AccountBalance.cs" />
-    <Compile Include="Api\Bittrex\Models\ApiResult.cs" />
-    <Compile Include="Api\Bittrex\Models\BookOrder.cs" />
-    <Compile Include="Api\Bittrex\Models\Candle.cs" />
-    <Compile Include="Api\Bittrex\Models\Period.cs" />
-    <Compile Include="Api\Bittrex\Models\CryptoCurrency.cs" />
-    <Compile Include="Api\Bittrex\Models\DepositAddress.cs" />
-    <Compile Include="Api\Bittrex\Models\HistoricAccountOrder.cs" />
-    <Compile Include="Api\Bittrex\Models\HistoricTrade.cs" />
-    <Compile Include="Api\Bittrex\Models\Market.cs" />
-    <Compile Include="Api\Bittrex\Models\MarketSummary.cs" />
-    <Compile Include="Api\Bittrex\Models\OpenOrder.cs" />
-    <Compile Include="Api\Bittrex\Models\OrderResult.cs" />
-    <Compile Include="Api\Bittrex\Models\Ticker.cs" />
     <Compile Include="Api\BlockChain\BlockChainApi.cs" />
     <Compile Include="Api\BlockChain\IBlockChainApi.cs" />
     <Compile Include="Api\BlockChain\Models\Prices.cs" />
+    <Compile Include="Api\IExchangeApi.cs" />
     <Compile Include="Constants.cs" />
     <Compile Include="Extensions\DateTimeExtensions.cs" />
     <Compile Include="Indicators\DerivativeOscillator.cs" />
@@ -265,6 +249,7 @@
     <Compile Include="Indicators\Tema.cs" />
     <Compile Include="Interfaces\INotificationManager.cs" />
     <Compile Include="Managers\ConnectionManager.cs" />
+    <Compile Include="Models\MarketSummary.cs" />
     <Compile Include="NotificationManagers\NotificationManager.cs" />
     <Compile Include="NotificationManagers\PushNotificationManager.cs" />
     <Compile Include="NotificationManagers\SlackNotificationManager.cs" />
@@ -322,7 +307,6 @@
     <Compile Include="Strategies\RsiBbands.cs" />
     <Compile Include="Strategies\TripleMa.cs" />
     <Compile Include="Strategies\Wvf.cs" />
-    <Compile Include="TradeManagers\BittrexTradeManager.cs" />
     <Compile Include="Interfaces\ITradeManager.cs" />
     <Compile Include="Strategies\SmaCrossover.cs" />
     <Compile Include="Strategies\WvfExtended.cs" />
