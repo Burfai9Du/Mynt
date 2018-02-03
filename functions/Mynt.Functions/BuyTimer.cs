@@ -10,9 +10,9 @@ namespace Mynt.Functions
 {
     public static class BuyTimer
     {
-        // This function triggers every 5 minutes on the 2nd second so e.g. 14:05:02, 14:10:02 etc.
+        // This function runs every hour at 1 minute and 10 seconds past the hour (e.g. 14:01:10, 15:01:10).
         [FunctionName("BuyTimer")]
-        public static async Task Run([TimerTrigger("10 * * * * *")]TimerInfo myTimer, TraceWriter log)
+        public static async Task Run([TimerTrigger("10 1 * * * *")]TimerInfo myTimer, TraceWriter log)
         {
             try
             {
@@ -26,7 +26,7 @@ namespace Mynt.Functions
                 );
 
                 // Call the process method to start processing the current situation.
-                await manager.CheckForBuySignals();
+                await manager.CheckForSellSignals();
             }
             catch (Exception ex)
             {
