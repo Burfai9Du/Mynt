@@ -20,8 +20,7 @@ namespace Mynt.Core.Strategies
             var result = new List<ITradeAdvice>();
 
             var close = candles.Select(x => x.Close).ToList();
-            var open = candles.Select(x => x.Close).ToList();
-            var bb = candles.Bbands(20);
+            var open = candles.Select(x => x.Open).ToList();
 
             for (int i = 0; i < candles.Count; i++)
             {
