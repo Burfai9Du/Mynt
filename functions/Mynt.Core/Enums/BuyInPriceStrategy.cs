@@ -8,9 +8,9 @@ namespace Mynt.Core.Enums
 {
     public enum BuyInPriceStrategy
     {
-        AskLastBalance,
-        PercentageBelowBid,
-        MatchCurrentBid,
-        SignalCandleClose
+        AskLastBalance = 0,
+        PercentageBelowBid = 1,
+        MatchCurrentBid = 2,
+        SignalCandleClose = 3
     }
 }
