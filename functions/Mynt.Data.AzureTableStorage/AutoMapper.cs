@@ -31,6 +31,13 @@ namespace Mynt.Data.AzureTableStorage
             CreateMap<Trade, TradeAdapter>()
                 .ForMember(dest => dest.RowKey, opt => opt.MapFrom(src => src.OpenDate.ToString("yyyyMMddHHmmss")))
                 .ForMember(dest => dest.PartitionKey, opt => opt.MapFrom(src => src.Market));
+
+            CreateMap<TraderAdapter, Trader>()
+                .ForMember(dest => dest.Identifier, opt => opt.MapFrom(src => src.RowKey));
+
+            CreateMap<Trader, TraderAdapter>()
+                .ForMember(dest => dest.RowKey, opt => opt.MapFrom(src => src.Identifier))
+                .ForMember(dest => dest.PartitionKey, opt => opt.MapFrom(src => "TRADER"));
         }
     }
 }

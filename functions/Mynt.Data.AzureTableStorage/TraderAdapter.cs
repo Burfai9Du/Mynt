@@ -5,6 +5,7 @@ namespace Mynt.Data.AzureTableStorage
 {
     internal class TraderAdapter : TableEntity
     {
+        public string Identifier { get; set; }
         public double StakeAmount { get; set; }
         public double CurrentBalance { get; set; }
         public DateTime LastUpdated { get; set; }
