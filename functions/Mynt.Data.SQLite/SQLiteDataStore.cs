@@ -2,75 +2,91 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 using Mynt.Core.Interfaces;
 using Mynt.Core.Models;
 
-namespace Mynt.Data.SQLite
+namespace Mynt.Data.Sqlite
 {
-    public class SQLiteDataStore : IDataStore
+    public class SqliteDataStore : IDataStore
     {
-        private SQLiteContext _context;
+        private readonly MyntDbContext _context;
 
-        public SQLiteDataStore(SQLiteOptions options)
+        public SqliteDataStore(SqliteOptions options)
         {
-            // TODO: Get some decent instance of the SQLiteContext.
+            _context = new MyntDbContext(options.ConnectionString);
         }
 
-        public Task InitializeAsync()
+        public async Task InitializeAsync()
         {
-            return Task.CompletedTask; // TODO
+            // Migrate the database to the initial migration.
+            await _context.Database.MigrateAsync();
         }
 
-        public Task<List<Trade>> GetActiveTradesAsync()
+        public async Task<List<Trade>> GetActiveTradesAsync()
         {
-            var trades = _context.Trades.Where(x => x.IsOpen).ToList();
+            var trades = await _context.Orders.Where(x => x.IsOpen).ToListAsync();
             var items = Mapping.Mapper.Map<List<Trade>>(trades);
 
-            return Task.FromResult(items);
+            return items;
         }
 
-        public Task<List<Trader>> GetAvailableTradersAsync()
+        public async Task<List<Trader>> GetAvailableTradersAsync()
         {
-            var traders = _context.Traders.Where(x => !x.IsBusy).ToList();
+            var traders = await _context.Traders.Where(x => !x.IsBusy).ToListAsync();
             var items = Mapping.Mapper.Map<List<Trader>>(traders);
 
-            return Task.FromResult(items);
+            return items;
         }
 
-        public Task<List<Trader>> GetBusyTradersAsync()
+        public async Task<List<Trader>> GetBusyTradersAsync()
         {
-            var traders = _context.Traders.Where(x => x.IsBusy).ToList();
+            var traders = await _context.Traders.Where(x => x.IsBusy).ToListAsync();
             var items = Mapping.Mapper.Map<List<Trader>>(traders);
 
-            return Task.FromResult(items);
+            return items;
         }
 
-        public Task SaveTradeAsync(Trade trade)
+        public async Task SaveTradeAsync(Trade trade)
         {
-            throw new NotImplementedException();
+            var item = Mapping.Mapper.Map<TradeAdapter>(trade);
+            _context.Orders.Add(item);
+            await _context.SaveChangesAsync();
         }
 
-        public Task SaveTraderAsync(Trader trader)
+        public async Task SaveTraderAsync(Trader trader)
         {
-            throw new NotImplementedException();
+            var item = Mapping.Mapper.Map<TraderAdapter>(trader);
+            _context.Traders.Add(item);
+            await _context.SaveChangesAsync();
         }
 
-        public Task SaveTradersAsync(List<Trader> traders)
+        public async Task SaveTradersAsync(List<Trader> traders)
         {
-            throw new NotImplementedException();
+            var items = Mapping.Mapper.Map<List<TraderAdapter>>(traders);
+
+            foreach (var item in items)
+                _context.Traders.Add(item);
+
+            await _context.SaveChangesAsync();
         }
 
-        public Task SaveTradesAsync(List<Trade> trades)
+        public async Task SaveTradesAsync(List<Trade> trades)
         {
-            throw new NotImplementedException();
+            var items = Mapping.Mapper.Map<List<TradeAdapter>>(trades);
+
+            foreach (var item in items)
+                _context.Orders.Add(item);
+
+            await _context.SaveChangesAsync();
         }
 
-        public Task<List<Trader>> GetTradersAsync()
+        public async Task<List<Trader>> GetTradersAsync()
         {
-            var traders = _context.Traders.ToList();
+            var traders = await _context.Traders.ToListAsync();
             var items = Mapping.Mapper.Map<List<Trader>>(traders);
 
-            return Task.FromResult(items);
+            return items;
         }
     }
 }
