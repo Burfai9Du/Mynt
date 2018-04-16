@@ -24,8 +24,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mynt.Functions", "Mynt.Func
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mynt.Tests", "Mynt.Tests\Mynt.Tests.csproj", "{3CA6A5DD-27D2-42BE-AC59-1C9B1B4FA577}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mynt.TelegramBot", "Mynt.TelegramBot\Mynt.TelegramBot.csproj", "{323F3995-260C-4912-89F9-A3E2BCC9EF54}"
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -56,10 +54,6 @@ Global
 		{3CA6A5DD-27D2-42BE-AC59-1C9B1B4FA577}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{3CA6A5DD-27D2-42BE-AC59-1C9B1B4FA577}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{3CA6A5DD-27D2-42BE-AC59-1C9B1B4FA577}.Release|Any CPU.Build.0 = Release|Any CPU
-		{323F3995-260C-4912-89F9-A3E2BCC9EF54}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{323F3995-260C-4912-89F9-A3E2BCC9EF54}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{323F3995-260C-4912-89F9-A3E2BCC9EF54}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{323F3995-260C-4912-89F9-A3E2BCC9EF54}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -69,7 +63,6 @@ Global
 		{8F96E6F8-B933-4C5A-9592-21A2209385DA} = {F34057AE-AC0B-4A0B-8B26-71FB4DC7F474}
 		{F5934EEF-3636-4A9D-86FA-660B9E8F40B8} = {F34057AE-AC0B-4A0B-8B26-71FB4DC7F474}
 		{E430FA76-8463-4D8B-BFA3-A904F725F3DD} = {0A0E2DD3-2FBE-4B41-A8F3-3B3CA01830A2}
-		{323F3995-260C-4912-89F9-A3E2BCC9EF54} = {0A0E2DD3-2FBE-4B41-A8F3-3B3CA01830A2}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {AFCCB5C5-80F3-4AE8-B21C-2007C408EBCD}
